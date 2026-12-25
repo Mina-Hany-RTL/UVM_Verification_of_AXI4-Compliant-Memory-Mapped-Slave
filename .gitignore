@@ -1,0 +1,28 @@
+# QuestaSim / ModelSim build & simulation outputs
+work/
+modelsim.ini
+transcript
+*.wlf
+wlft*
+*.vstf
+certe_dump.xml
+
+# Coverage & project files
+*.ucdb
+*.mpf
+*.cr.mti
+coverage_report.txt
+*_coverage_report.txt
+
+# Logs & backups
+*.log
+*.bak
+*.swp
+*.swo
+*~
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

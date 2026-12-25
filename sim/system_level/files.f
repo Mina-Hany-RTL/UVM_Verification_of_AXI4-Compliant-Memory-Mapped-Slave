@@ -1,0 +1,12 @@
++incdir+../../tb/agents/mem_agent
++incdir+../../tb/agents/axi4_agent
++incdir+../../tb/system_level/env
++incdir+../../tb/system_level/seqs
++incdir+../../tb/system_level/tests
+../../rtl/axi_memory.v
+../../rtl/axi4.v
+../../tb/interfaces/axi4_memory_if.sv
+../../tb/interfaces/axi4_if.sv
+../../tb/agents/mem_agent/mem_pkg.sv
+../../tb/system_level/axi4_slave_pkg.sv
+../../tb/system_level/top/axi4_tb_top.sv

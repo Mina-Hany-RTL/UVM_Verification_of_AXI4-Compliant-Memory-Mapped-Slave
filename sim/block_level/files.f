@@ -1,0 +1,9 @@
++incdir+../../tb/agents/mem_agent
++incdir+../../tb/block_level/env
++incdir+../../tb/block_level/seqs
++incdir+../../tb/block_level/tests
+../../rtl/axi_memory.v
+../../tb/interfaces/axi4_memory_if.sv
+../../tb/agents/mem_agent/mem_pkg.sv
+../../tb/block_level/mem_tb_pkg.sv
+../../tb/block_level/top/mem_tb_top.sv
