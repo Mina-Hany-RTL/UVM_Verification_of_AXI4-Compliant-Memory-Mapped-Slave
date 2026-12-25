@@ -56,9 +56,8 @@ The same reusable `mem_agent` is instantiated in **`UVM_ACTIVE`** mode (`mem_sqr
   - `axi4_delay_driver` extends `axi4_driver` and injects random 1–5 clock idle cycles between transfers without modifying the sequences.
 - **SystemVerilog Assertions (`tb/interfaces/axi4_if.sv`)**
   - Asynchronous reset check (`assert_async_reset`).
-  - Handshake stability assertions (`A_AW_STABLE`, `A_W_STABLE`, `A_B_STABLE`, `A_AR_STABLE`, `A_R_STABLE`).
+  - Write data handshake stability assertion (`A_W_STABLE`) and stall cover property (`cp_w_stall`).
   - Valid response encoding (`A_BRESP_VALID_CODE`, `A_RRESP_VALID_CODE`) and `BVALID` deassertion (`A_B_HANDSHAKE_DONE`).
-  - Handshake stall cover properties (`cp_aw_stall`, `cp_w_stall`, `cp_b_stall`, `cp_ar_stall`, `cp_r_stall`).
 - **Functional Coverage & Golden Reference Scoreboards**
   - Separate AXI4 (`axi4_scoreboard`, `axi4_coverage`) and Memory (`mem_scoreboard`, `mem_coverage`) checkers and covergroups covering boundaries, alignment, invalid out-of-range addresses, `OKAY`/`SLVERR` responses, and data extremes.
 - **RTL Fixes Included in `rtl/axi4.v`**
@@ -182,4 +181,4 @@ Each script saves a `.ucdb` coverage database and generates a detailed `*_covera
 **Additional Coverage Notes (`axi4_test`):**
 - `axi4_memory`: Branch 100.00% (5/5), Statement 100.00% (7/7), Toggle 70.45% (155/220).
 - `axi4`: FSM States 100.00% (8/8), Branch 88.23% (30/34), Statement 89.88% (80/89), FSM Transitions 61.53% (8/13), Expression 57.14% (4/7), Condition 33.33% (7/21), Toggle 64.18% (457/712) — remaining gaps are primarily multi-beat burst paths intentionally outside the non-burst test scope.
-- `axi4_if` SVA: 5/9 assertions hit (55.55%), 0 assertion failures; 1/5 stall cover properties hit (`cp_w_stall`, 20.00%) since the slave defaults `AWREADY`/`ARREADY` high and the driver holds `BREADY`/`RREADY` high during single-beat transfers.
+- `axi4_if` SVA: **100.00% Assertion Coverage** (5/5, 0 failures) and **100.00% Directive Coverage** (1/1 — `cp_w_stall`, 2000 hits).

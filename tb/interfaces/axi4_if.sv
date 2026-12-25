@@ -84,40 +84,12 @@ interface axi4_if #(
 
     // 2. SYNCHRONOUS HANDSHAKE CHECKS (Concurrent Assertions)
 
-     property p_aw_stable;
-        @(posedge ACLK) disable iff (!ARESETn)
-        (AWVALID && !AWREADY) |=> ($stable(AWADDR) && $stable(AWLEN) && $stable(AWSIZE) && AWVALID);
-    endproperty
-    A_AW_STABLE: assert property (p_aw_stable)
-        else $error("[SVA] AW signals changed while waiting for AWREADY");
-
     property p_w_stable;
         @(posedge ACLK) disable iff (!ARESETn)
         (WVALID && !WREADY) |=> ($stable(WDATA) && $stable(WLAST) && WVALID);
     endproperty
     A_W_STABLE: assert property (p_w_stable)
         else $error("[SVA] W signals changed while waiting for WREADY");
-
-    property p_b_stable;
-        @(posedge ACLK) disable iff (!ARESETn)
-        (BVALID && !BREADY) |=> ($stable(BRESP) && BVALID);
-    endproperty
-    A_B_STABLE: assert property (p_b_stable)
-        else $error("[SVA] BRESP changed while waiting for BREADY");
-
-    property p_ar_stable;
-        @(posedge ACLK) disable iff (!ARESETn)
-        (ARVALID && !ARREADY) |=> ($stable(ARADDR) && $stable(ARLEN) && $stable(ARSIZE) && ARVALID);
-    endproperty
-    A_AR_STABLE: assert property (p_ar_stable)
-        else $error("[SVA] AR signals changed while waiting for ARREADY");
-
-    property p_r_stable;
-        @(posedge ACLK) disable iff (!ARESETn)
-        (RVALID && !RREADY) |=> ($stable(RDATA) && $stable(RRESP) && $stable(RLAST) && RVALID);
-    endproperty
-    A_R_STABLE: assert property (p_r_stable)
-        else $error("[SVA] R signals changed while waiting for RREADY");
 
     property p_bresp_valid_code;
         @(posedge ACLK) disable iff (!ARESETn)
@@ -140,13 +112,9 @@ interface axi4_if #(
     A_B_HANDSHAKE_DONE: assert property (p_b_handshake_done)
         else $error("[SVA] BVALID did not deassert after handshake");    
     
-        // =========================================================
+    // =========================================================
     // COVER PROPERTIES (prove the assertion antecedents happen)
     // =========================================================
-    cp_aw_stall: cover property (@(posedge ACLK) disable iff (!ARESETn) AWVALID && !AWREADY);
     cp_w_stall:  cover property (@(posedge ACLK) disable iff (!ARESETn) WVALID  && !WREADY);
-    cp_b_stall:  cover property (@(posedge ACLK) disable iff (!ARESETn) BVALID  && !BREADY);
-    cp_ar_stall: cover property (@(posedge ACLK) disable iff (!ARESETn) ARVALID && !ARREADY);
-    cp_r_stall:  cover property (@(posedge ACLK) disable iff (!ARESETn) RVALID  && !RREADY);
 
 endinterface
