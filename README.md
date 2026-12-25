@@ -1,8 +1,19 @@
 # AXI4-Compliant Memory-Mapped Slave — UVM Verification
 
-A restructured, **UVM-only** verification repository covering both **Block-Level** (`axi4_memory`) and **System-Level** (`axi4` slave + integrated `axi4_memory`) verification of an AXI4-compliant memory-mapped slave design.
+## Introduction & Project Overview
 
-> **Scope:** Non-burst (single-beat) AXI4 read and write transactions (`AWLEN/ARLEN = 0`, `AWSIZE/ARSIZE = 2` → 4 bytes/beat), 32-bit data bus, 16-bit byte address bus, and a 4 KB (`1024 × 32-bit`) synchronous internal RAM.
+This project provides a complete **Universal Verification Methodology (UVM)** verification environment for an **AMBA AXI4-compliant memory-mapped slave** integrated with an internal synchronous memory block. It demonstrates coverage-driven verification (CDV) across both **block-level** and **system-level** testbenches with reusable verification IP (VIP).
+
+### Design Under Test (DUT)
+
+- **`axi4` (`rtl/axi4.v`):** An AXI4 slave interface implementing the five independent AXI4 channels — Write Address (`AW`), Write Data (`W`), Write Response (`B`), Read Address (`AR`), and Read Data (`R`) — using two-way `VALID`/`READY` handshaking. It performs byte-to-word address translation (`addr >> 2`), 32-bit alignment checks, 4 KB boundary and memory range compliance checks, and generates `OKAY` or `SLVERR` responses.
+- **`axi4_memory` (`rtl/axi_memory.v`):** A 4 KB (`1024 × 32-bit`) word-addressable synchronous single-port RAM controlled via `mem_en`, `mem_we`, `mem_addr`, `mem_wdata`, and `mem_rdata`.
+
+### Verification Approach & Scope
+
+- **Block-Level Verification (`mem_test`):** Verifies `axi4_memory` standalone using `mem_agent` configured in **`UVM_ACTIVE`** mode with constrained-random read/write stimulus, a golden memory scoreboard, and functional coverage.
+- **System-Level Verification (`axi4_test`, `axi4_delay_test`):** Verifies the full `axi4` slave and integrated memory using an active AXI4 master agent (`axi4_agent`) paired with the same `mem_agent` reused in **`UVM_PASSIVE`** mode to independently monitor and check internal memory transactions.
+- **Transaction Scope:** Targets non-burst (single-beat) AXI4 read and write operations (`AWLEN`/`ARLEN = 0`, `AWSIZE`/`ARSIZE = 2` → 4 bytes/beat on a 32-bit data bus and 16-bit byte address bus), exercising valid aligned accesses, unaligned addresses, out-of-range error handling, asynchronous reset behavior, protocol assertions (SVA), and UVM Factory Type Overrides.
 
 ---
 
